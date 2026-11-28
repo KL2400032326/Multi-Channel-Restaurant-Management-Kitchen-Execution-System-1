@@ -1,5 +1,6 @@
+
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
   application:
@@ -7,17 +8,18 @@ spring:
 
   cloud:
     gateway:
-
       discovery:
         locator:
           enabled: true
           lower-case-service-id: true
 
       globalcors:
+        add-to-simple-url-handler-mapping: true
         cors-configurations:
           '[/**]':
             allowedOrigins:
               - "http://localhost:5173"
+              - "https://restaurant-frontend-cqqd.onrender.com"
             allowedMethods:
               - GET
               - POST
@@ -29,10 +31,7 @@ spring:
               - "*"
             allowCredentials: true
 
-      add-to-simple-url-handler-mapping: true
-
       routes:
-
         - id: auth-route
           uri: lb://user-service
           predicates:
@@ -61,7 +60,7 @@ spring:
 eureka:
   client:
     service-url:
-      defaultZone: http://127.0.0.1:8761/eureka/
+      defaultZone: https://restaurant-eureka.onrender.com/eureka/
 
   instance:
     prefer-ip-address: true
@@ -73,4 +72,4 @@ logging:
     com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient: ERROR
 
 jwt:
-  secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+  secret: ${JWT_SECRET}
