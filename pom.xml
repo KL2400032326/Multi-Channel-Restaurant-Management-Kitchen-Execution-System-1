@@ -22,8 +22,8 @@
     <modules>
         <module>eureka-server</module>
         <module>api-gateway</module>
-        <module>KL1.1</module>
-        <module>KL2.1</module>
+        <module>User</module>
+        <module>Menu</module>
         <module>KL3.1</module>
     </modules>
 
