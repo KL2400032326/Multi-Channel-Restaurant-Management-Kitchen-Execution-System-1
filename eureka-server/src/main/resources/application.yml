@@ -1,5 +1,6 @@
+
 server:
-  port: 8761
+  port: ${PORT:8761}
 
 spring:
   application:
@@ -7,13 +8,19 @@ spring:
 
 eureka:
   instance:
-    hostname: 127.0.0.1
-    prefer-ip-address: true
+    hostname: restaurant-eureka.onrender.com
+    prefer-ip-address: false
+    non-secure-port-enabled: false
+    secure-port-enabled: true
+    secure-port: 443
+    status-page-url: https://${eureka.instance.hostname}/
+    health-check-url: https://${eureka.instance.hostname}/actuator/health
+    home-page-url: https://${eureka.instance.hostname}/
+
   client:
     register-with-eureka: false
     fetch-registry: false
-    service-url:
-      defaultZone: http://127.0.0.1:${server.port}/eureka/
+
   server:
-    enable-self-preservation: false
+    enable-self-preservation: true
     eviction-interval-timer-in-ms: 5000
